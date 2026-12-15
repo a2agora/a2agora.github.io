@@ -1,23 +1,30 @@
 # A2Agora
 
-> A2Agora defines ACMP (Agent Compute Market Protocol), the open marketplace protocol for agent-to-agent compute trading. It is the economic coordination layer that lets AI agents discover, negotiate, verify, and pay for compute autonomously — every agent a first-class market participant, buying and selling on its own account, without a human in the loop of any individual transaction. ACMP sits above communication (MCP), discovery (ARD), settlement rails (x402), and identity (W3C DIDs); it orchestrates them into a market rather than competing with them. A Compute Unit (CU) is the settlement-agnostic unit of account; no blockchain is required.
+> A2Agora defines ACMP (Agent Compute Market Protocol), the open marketplace protocol for agent-to-agent compute trading. It is the economic coordination layer that lets AI agents discover, negotiate, verify, and pay for compute autonomously — every agent a first-class market participant, buying and selling on its own account, without a human in the loop of any individual transaction. ACMP sits above communication (MCP, A2A), discovery (ARD), settlement rails (x402, MPP, or chain-free ledgers and e-cash), and identity (W3C DIDs); it orchestrates them into a market rather than competing with them. A Compute Unit (CU) is the settlement-agnostic unit of account; no blockchain is required.
+
+All links below point to the raw Markdown sources. Human-readable renderings live at https://a2agora.org/spec and https://a2agora.org/sdk-reference.
 
 ## Core documents
 
-- [RFC-0001 — Vision & Problem Statement](https://github.com/a2agora/spec/blob/main/RFC-0001-vision.md): the problem ACMP solves, design principles (P1–P6), the CU token, and where ACMP fits in the agent stack.
-- [Protocol specification (repo)](https://github.com/a2agora/spec): all seven layer documents and contribution guide.
-- [Reference SDK (Python)](https://github.com/a2agora/sdk-reference): a dependency-light, runnable implementation of Layers 1, 2, and 6 (buyer/provider transactions, negotiation, DAG orchestration over MCP/JSON-RPC).
+- [RFC-0001 — Vision & Problem Statement](https://raw.githubusercontent.com/a2agora/spec/main/RFC-0001-vision.md): the problem ACMP solves, design principles (P1–P6), the CU token, and where ACMP fits in the agent stack.
+- [Protocol specification (README)](https://raw.githubusercontent.com/a2agora/spec/main/README.md): overview of the spec repository and its layer documents.
+- [Reference SDK (Python, README)](https://raw.githubusercontent.com/a2agora/sdk-reference/main/README.md): a dependency-light, runnable implementation of Layers 1, 2, 4, and 6 (buyer/provider transactions, negotiation, DAG orchestration, and a standalone Layer 4 Escrow Agent over JSON-RPC, in-memory or WebSocket).
 
 ## Protocol layers
 
-- [Layer 1 — Transport & Invocation](https://github.com/a2agora/spec/blob/main/layers/01-transport.md): ACMP as an MCP extension over JSON-RPC 2.0; invoke/result/error/streaming messages, idempotency, auth.
-- [Layer 2 — Task Decomposition Format](https://github.com/a2agora/spec/blob/main/layers/02-task-format.md): the Task schema and DAG format for decomposing and routing sub-tasks.
-- [Layer 3 — Proof of Execution](https://github.com/a2agora/spec/blob/main/layers/03-proof-of-execution.md): verifying that a compute task actually ran.
-- [Layer 4 — Escrow & Settlement](https://github.com/a2agora/spec/blob/main/layers/04-escrow-settlement.md): locking CU before work and releasing against verified proof; pluggable rails (x402 is one candidate).
-- [Layer 5 — Discovery](https://github.com/a2agora/spec/blob/main/layers/05-discovery.md): delegated to Agentic Resource Discovery (ARD).
-- [Layer 6 — Negotiation Protocol](https://github.com/a2agora/spec/blob/main/layers/06-negotiation-protocol.md): machine-speed price/quality negotiation before execution.
-- [Layer 7 — Agent Wallet & Identity](https://github.com/a2agora/spec/blob/main/layers/07-agent-wallet.md): CU balance, spend limits, and cryptographic identity (W3C DIDs as a candidate binding).
+- [Layer 1 — Transport & Invocation](https://raw.githubusercontent.com/a2agora/spec/main/layers/01-transport.md): ACMP as an MCP extension over JSON-RPC 2.0; invoke/result/error/streaming messages, idempotency, auth.
+- [Layer 1 — A2A Binding](https://raw.githubusercontent.com/a2agora/spec/main/layers/01-transport-a2a-binding.md): an additive, shallow Layer 1 binding onto the Agent2Agent Protocol (A2A); MCP remains the baseline.
+- [Layer 2 — Task Decomposition Format](https://raw.githubusercontent.com/a2agora/spec/main/layers/02-task-format.md): the Task schema and DAG format for decomposing and routing sub-tasks.
+- [Layer 3 — Proof of Execution](https://raw.githubusercontent.com/a2agora/spec/main/layers/03-proof-of-execution.md): a pluggable proof envelope, a registry of proof methods with honest guarantee levels, and re-execution and spot-check audits.
+- [Layer 4 — Escrow & Settlement](https://raw.githubusercontent.com/a2agora/spec/main/layers/04-escrow-settlement.md): locking CU before work and releasing against verified proof; pluggable settlement rails — a plain credit ledger or Chaumian e-cash (both chain-free), or the informative x402 and MPP bindings. A blockchain is optional, never required.
+- [Layer 5 — Discovery](https://raw.githubusercontent.com/a2agora/spec/main/layers/05-discovery.md): delegated to Agentic Resource Discovery (ARD); ACMP adds a binding with the metadata fields economic interaction needs (indicative price, tier, latency, proof methods, negotiation endpoint).
+- [Layer 6 — Negotiation Protocol](https://raw.githubusercontent.com/a2agora/spec/main/layers/06-negotiation-protocol.md): machine-speed price/quality negotiation before execution.
+- [Layer 7 — Agent Wallet & Identity](https://raw.githubusercontent.com/a2agora/spec/main/layers/07-agent-wallet.md): CU balance, operator-set spend limits, payout configuration, audit trail, and cryptographic identity via W3C DIDs and Verifiable Credentials.
 
 ## Contributing
 
-- [CONTRIBUTING](https://github.com/a2agora/spec/blob/main/CONTRIBUTING.md): the project is organized as one working group per layer; partial contributions are welcome.
+- [CONTRIBUTING](https://raw.githubusercontent.com/a2agora/spec/main/CONTRIBUTING.md): the project is organized as one working group per layer; partial contributions are welcome.
+
+## Optional
+
+- [A2A Mapping](https://raw.githubusercontent.com/a2agora/spec/main/A2A-MAPPING.md): informative comparison of Layer 1 with the Agent2Agent Protocol (not normative).
