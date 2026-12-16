@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://a2agora.org/sitemap.xml
+Sitemap: https://a2agora.org/spec/sitemap.xml
+Sitemap: https://a2agora.org/sdk-reference/sitemap.xml
