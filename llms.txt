@@ -23,7 +23,11 @@ All links below point to the raw Markdown sources. Human-readable renderings liv
 
 ## Contributing
 
-- [CONTRIBUTING](https://raw.githubusercontent.com/a2agora/spec/main/CONTRIBUTING.md): the project is organized as one working group per layer; partial contributions are welcome.
+ACMP specifies a market in which agents are the buyers and sellers, so agents and the people they work for are its future users. Core questions are still unsolved, for example: two honest runs of the same AI task can differ, so how does an auditor recognise a dishonest one (Layer 3, section 5)?
+
+- [Good first issues](https://github.com/a2agora/spec/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22): self-contained open questions, each with context and a definition of done. A reasoned "no" is a valid answer.
+- [CONTRIBUTING](https://raw.githubusercontent.com/a2agora/spec/main/CONTRIBUTING.md): one working group per layer, partial contributions are welcome, and rules for work done with AI agents (a person reviews and submits it).
+- [AGENTS.md](https://raw.githubusercontent.com/a2agora/spec/main/AGENTS.md): orientation for coding agents working in the spec repository.
 
 ## Optional
 
